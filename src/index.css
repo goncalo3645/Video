@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #000000;
+    color: #f4f4f5;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle broadcast CRT / film scanlines for the vintage 1960s/B&W segment */
+.vintage-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Subtle ArenaDebate dark spotlight & minimal grid */
+.broadcast-grid {
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.055), transparent 62%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+}
+
+/* Cinematic vignette framing the 16:9 stage */
+.stage-vignette {
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    transparent 52%,
+    rgba(0, 0, 0, 0.55) 82%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+}
+
+@keyframes arenaSpotlightDrift {
+  0%, 100% {
+    transform: translate(-6%, -4%) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(6%, 3%) scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+@keyframes filmFlicker {
+  0%, 100% { opacity: 0.04; }
+  20% { opacity: 0.09; }
+  45% { opacity: 0.03; }
+  70% { opacity: 0.11; }
+  85% { opacity: 0.05; }
+}
+
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1.5%); }
+  50% { transform: translate(1.5%, -2%); }
+  75% { transform: translate(-1%, -1%); }
+}
+
+@keyframes emberFloat {
+  0% {
+    transform: translateY(10px) translateX(0px) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  75% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-48px) translateX(12px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-spotlight-drift {
+  animation: arenaSpotlightDrift 11s ease-in-out infinite;
+}
+
+.animate-light-sweep {
+  animation: lightSweep 4.8s ease-in-out infinite;
+}
+
+.animate-film-flicker {
+  animation: filmFlicker 0.28s steps(2, end) infinite;
+}
+
+.animate-grain-shift {
+  animation: grainShift 0.35s steps(3, end) infinite;
+}
+
+.animate-ember {
+  animation: emberFloat var(--ember-dur, 7s) ease-in-out infinite;
+  animation-delay: var(--ember-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

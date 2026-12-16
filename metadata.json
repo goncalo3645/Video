@@ -1,0 +1,8 @@
+{
+  "name": "Remix O Maior de Portugal",
+  "description": "Vídeo em 16:9 que debate, através de critérios objetivos, qual é o maior clube de futebol português.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
